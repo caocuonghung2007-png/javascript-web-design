@@ -1,0 +1,77 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Interactive Photo Gallery</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            text-align: center;
+            background-color: #f4f4f4;
+        }
+        #image {
+            width: 575px;
+            height: 350px;
+            border: 5px solid black;
+            margin: 20px auto;
+            background-color: #8e68ff;
+            background-image: url('');
+            background-repeat: no-repeat;
+            background-size: cover;
+            background-position: center;
+            color: #ffffff;
+            font-size: 150%;
+            line-height: 350px;
+            text-shadow: 1px 1px 4px #000000;
+        }
+        .preview {
+            width: 150px;
+            height: 100px;
+            margin: 10px;
+            border: 3px solid black;
+            object-fit: cover;
+            cursor: pointer;
+        }
+    </style>
+</head>
+<body>
+
+    <div id="image">Hover over an image below to display here.</div>
+
+    <img class="preview" 
+         src="https://images.unsplash.com/photo-1506744038136-46273834b3fb?w=600" 
+         alt="Yosemite Valley Landscape" 
+         onmouseover="upDate(this)" 
+         onmouseout="unDo()">
+
+    <img class="preview" 
+         src="https://images.unsplash.com/photo-1469474968028-56623f02e42e?w=600" 
+         alt="Sunlight Through Mountain Forest" 
+         onmouseover="upDate(this)" 
+         onmouseout="unDo()">
+
+    <img class="preview" 
+         src="https://images.unsplash.com/photo-1447752875215-b2761acb3c5d?w=600" 
+         alt="Wooden Bridge in Autumn Woods" 
+         onmouseover="upDate(this)" 
+         onmouseout="unDo()">
+
+    <script>
+        function upDate(previewPic) {
+            console.log("Alt:", previewPic.alt);
+            console.log("Src:", previewPic.src);
+
+            let displayDiv = document.getElementById("image");
+            displayDiv.innerHTML = previewPic.alt;
+            displayDiv.style.backgroundImage = "url('" + previewPic.src + "')";
+        }
+
+        function unDo() {
+            let displayDiv = document.getElementById("image");
+            displayDiv.style.backgroundImage = "url('')";
+            displayDiv.innerHTML = "Hover over an image below to display here.";
+        }
+    </script>
+
+</body>
+</html>
